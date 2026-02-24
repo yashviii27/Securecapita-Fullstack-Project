@@ -1,0 +1,71 @@
+<div class="verify-container">
+
+  <!-- LEFT -->
+  <div class="verify-left">
+
+    <div class="verify-left-content">
+
+      <h1>Email Verification</h1>
+
+      <p>
+        Verify your email to activate your account and continue securely.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- RIGHT -->
+  <div class="verify-right">
+
+    <div class="verify-card">
+
+      <h2>Verify OTP</h2>
+
+      <div *ngIf="successMessage" class="success-msg">
+        {{ successMessage }}
+      </div>
+
+      <div *ngIf="serverError" class="error-msg">
+        {{ serverError }}
+      </div>
+
+
+      <div class="input-group">
+        <input type="email"
+               [(ngModel)]="email"
+               placeholder=" "
+               required>
+        <label>Email Address</label>
+      </div>
+
+
+      <div class="input-group">
+        <input type="text"
+               [(ngModel)]="otp"
+               placeholder=" "
+               maxlength="6"
+               required>
+        <label>Enter OTP</label>
+      </div>
+
+
+      <button class="verify-btn"
+              (click)="verify()"
+              [disabled]="!isFormValid() || isLoading">
+
+        {{ isLoading ? 'Verifying...' : 'Verify OTP' }}
+
+      </button>
+
+
+      <div class="bottom-text">
+        Back to <a routerLink="/login">Login</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

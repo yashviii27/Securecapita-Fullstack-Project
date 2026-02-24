@@ -1,0 +1,94 @@
+<div class="profile-content">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a routerLink="/dashboard">Home</a>
+    <span> / </span>
+    <span class="active">Profile</span>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    Loading profile...
+  </div>
+
+  <!-- 🟢 PROFILE PHOTO SECTION -->
+<div class="profile-photo-section">
+
+  <div class="photo-wrapper">
+    <img
+     [src]="photoUrl"
+      alt="Profile Photo"
+      class="profile-photo"
+    />
+  </div>
+
+  <input
+    type="file"
+    accept="image/*"
+    (change)="onPhotoSelected($event)"
+
+    
+  />
+  <button 
+  class="remove-photo-btn"
+  *ngIf="photoUrl !== 'assets/default-user.png'"
+  (click)="removePhoto()">
+  Remove Photo
+</button>
+
+</div>
+
+  <!-- PROFILE CARD -->
+  <div class="profile-card">
+
+    <h2>Profile Settings</h2>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input [(ngModel)]="user.firstName" name="firstName" disabled>
+      </div>
+
+      <div class="form-group">
+        <label>Last Name</label>
+        <input [(ngModel)]="user.lastName" name="lastName" disabled>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Email</label>
+        <input [(ngModel)]="user.email" name="email" disabled>
+      </div>
+
+      <div class="form-group">
+        <label>Phone</label>
+        <input [(ngModel)]="user.phone" name="phone">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Address</label>
+        <input [(ngModel)]="user.address" name="address">
+      </div>
+
+      <div class="form-group">
+        <label>Job Title</label>
+        <input [(ngModel)]="user.jobTitle" name="jobTitle">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Bio</label>
+      <textarea [(ngModel)]="user.bio" name="bio"></textarea>
+    </div>
+
+    <button class="update-btn" (click)="updateProfile()">
+      Update
+    </button>
+
+  </div>
+
+</div>

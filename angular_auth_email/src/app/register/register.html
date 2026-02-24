@@ -1,0 +1,154 @@
+<div class="main-container">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="brand">
+      <h1>Create Account</h1>
+      <p>Join us today and access your secure dashboard.</p>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <div class="form-card">
+
+      <h2>Register</h2>
+
+      <form #registerForm="ngForm"
+            (ngSubmit)="register(registerForm)">
+
+        <!-- FIRST NAME -->
+        <div class="input-group">
+
+          <input
+            type="text"
+            name="firstName"
+            [(ngModel)]="user.firstName"
+            required
+            #firstName="ngModel"
+            placeholder=" "
+          >
+
+          <label>First Name</label>
+
+        </div>
+
+        <div class="error-msg"
+             *ngIf="firstName.invalid && firstName.touched">
+
+          First name is required
+
+        </div>
+
+
+        <!-- LAST NAME -->
+        <div class="input-group">
+
+          <input
+            type="text"
+            name="lastName"
+            [(ngModel)]="user.lastName"
+            placeholder=" "
+          >
+
+          <label>Last Name (Optional)</label>
+
+        </div>
+
+
+        <!-- EMAIL -->
+        <div class="input-group">
+
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="user.email"
+            required
+            email
+            #email="ngModel"
+            placeholder=" "
+          >
+
+          <label>Email Address</label>
+
+        </div>
+
+        <div class="error-msg"
+             *ngIf="email.invalid && email.touched">
+
+          Valid email is required
+
+        </div>
+
+
+        <!-- PASSWORD -->
+        <div class="input-group">
+
+          <input
+            type="password"
+            name="password"
+            [(ngModel)]="user.password"
+            required
+            minlength="6"
+            #password="ngModel"
+            placeholder=" "
+          >
+
+          <label>Password</label>
+
+        </div>
+
+        <div class="error-msg"
+             *ngIf="password.invalid && password.touched">
+
+          Password must be at least 6 characters
+
+        </div>
+
+
+        <!-- BUTTON -->
+        <button
+          class="login-btn"
+          type="submit"
+          [disabled]="loading || registerForm.invalid">
+
+          {{ loading ? 'Registering...' : 'Create Account' }}
+
+        </button>
+
+      </form>
+
+
+      <!-- SUCCESS -->
+      <div class="success-msg"
+           *ngIf="message">
+
+        {{message}}
+
+      </div>
+
+
+      <!-- ERROR -->
+      <div class="error-msg"
+           *ngIf="errorMessage">
+
+        {{errorMessage}}
+
+      </div>
+
+
+      <!-- LOGIN LINK -->
+      <div class="bottom-text">
+
+        Already have an account?
+
+        <a routerLink="/login">Login</a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

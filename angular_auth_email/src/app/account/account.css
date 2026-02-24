@@ -1,0 +1,79 @@
+.account-container {
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+.card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.mt {
+  margin-top: 30px;
+}
+
+.checkbox-group {
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.btn-update {
+  background: #3b82f6;
+  color: white;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-update:hover {
+  background: #2563eb;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.success {
+  color: green;
+  font-weight: bold;
+}
+
+.failed {
+  color: red;
+  font-weight: bold;
+}
+.breadcrumb {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #6b7280;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb .divider {
+  margin: 0 6px;
+  color: #9ca3af;
+}
+
+.breadcrumb .active {
+  font-weight: 600;
+  color: #111827;
+}

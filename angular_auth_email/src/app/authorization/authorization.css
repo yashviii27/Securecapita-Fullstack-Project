@@ -1,0 +1,126 @@
+.profile-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.profile-card h2 {
+  margin-bottom: 25px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.loading {
+  font-size: 14px;
+  color: #555;
+}
+
+.form-row {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+select {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #dcdcdc;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+select:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.permission-box {
+  background: #eef2f7;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  border-left: 4px solid #3b82f6;
+}
+
+.no-permission {
+  font-size: 13px;
+  color: gray;
+  margin-bottom: 8px;
+}
+
+.update-btn {
+  margin-top: 20px;
+  padding: 10px 24px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.update-btn:hover {
+  background: #2563eb;
+}
+
+.update-btn:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.success {
+  margin-top: 15px;
+  color: #16a34a;
+  font-weight: 500;
+}
+
+.error {
+  margin-top: 15px;
+  color: #dc2626;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+  }
+}
+.breadcrumb {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #6b7280;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb .divider {
+  margin: 0 6px;
+  color: #9ca3af;
+}
+
+.breadcrumb .active {
+  font-weight: 600;
+  color: #111827;
+}

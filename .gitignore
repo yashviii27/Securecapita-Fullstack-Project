@@ -1,0 +1,26 @@
+# Node
+frontend/node_modules
+frontend/dist
+
+# Angular
+frontend/.angular
+frontend/.vscode
+
+# Spring Boot
+backend/target
+backend/.idea
+
+# Logs
+*.log
+
+# Ignore uploads folder
+springboot-auth_email/uploads/
+
+# Ignore build files
+springboot-auth_email/target/
+angular_auth_email_frontend/node_modules/
+angular_auth_email_frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db

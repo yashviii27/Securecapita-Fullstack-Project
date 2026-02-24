@@ -1,0 +1,58 @@
+<div class="profile-container">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="profile-sidebar">
+
+    <img
+  [src]="photoUrl"
+  class="profile-avatar"
+>
+    <h3>{{ user?.firstName || 'User' }} {{ user?.lastName }}</h3>
+    <p class="since">Since 2022</p>
+
+    <div class="sidebar-nav">
+
+      <a routerLink="/profile"
+         routerLinkActive="active"
+         class="sidebar-btn">
+        Profile
+      </a>
+
+      <a routerLink="/change-password"
+         routerLinkActive="active"
+         class="sidebar-btn">
+        Password
+      </a>
+
+      <a routerLink="/authorization"
+         routerLinkActive="active"
+         class="sidebar-btn">
+        Authorization
+      </a>
+
+       <a routerLink="/account"
+     routerLinkActive="active"
+     class="sidebar-btn">
+    Account
+  </a>
+
+  <a routerLink="/authentication"
+   routerLinkActive="active"
+   class="sidebar-btn">
+   Authentication
+</a>
+
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE CONTENT -->
+  <div class="profile-content">
+
+    <!-- THIS IS REQUIRED -->
+    <router-outlet></router-outlet>
+
+  </div>
+
+</div>

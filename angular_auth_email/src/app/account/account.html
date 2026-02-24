@@ -1,0 +1,38 @@
+<div class="account-container">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a routerLink="/dashboard">Home</a>
+    <span class="divider">/</span>
+
+   
+
+    <span class="active">Account</span>
+  </div>
+
+  <div class="card">
+    <h2>Application Settings</h2>
+
+    <div class="checkbox-group">
+      <label>
+        <input type="checkbox" [(ngModel)]="account.enabled">
+        Account Active
+      </label>
+    </div>
+
+    <div class="checkbox-group">
+      <label>
+        <input type="checkbox" [(ngModel)]="account.accountNonLocked">
+        Account Unlocked
+      </label>
+    </div>
+
+    <button 
+      class="btn-update"
+      (click)="updateSettings()"
+      [disabled]="loading">
+      {{ loading ? 'Updating...' : 'Update' }}
+    </button>
+  </div>
+
+</div>

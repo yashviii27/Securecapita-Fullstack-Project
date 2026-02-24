@@ -1,0 +1,60 @@
+<div class="profile-content">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a routerLink="/dashboard">Home</a>
+    <span class="divider">/</span>
+
+    <span class="active">Authorization</span>
+  </div>
+
+  <div class="profile-card">
+
+    <h2>Authorization Settings</h2>
+
+    <div class="form-row">
+
+      <!-- Role Selection -->
+      <div class="form-group">
+        <label>Role Name</label>
+
+        <select [(ngModel)]="selectedRole">
+          <option *ngFor="let role of roles" [value]="role">
+            {{ role }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Permissions Display -->
+      <div class="form-group">
+        <label>Role Permissions</label>
+
+        <div class="permission-box"
+             *ngFor="let permission of permissions">
+          {{ permission }}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Update Button -->
+    <button class="update-btn"
+            (click)="updateRole()"
+            [disabled]="selectedRole === originalRole || loading">
+
+      {{ loading ? 'Updating...' : 'Update Role' }}
+
+    </button>
+
+    <!-- Messages -->
+    <p class="success" *ngIf="message">
+      {{ message }}
+    </p>
+
+    <p class="error" *ngIf="error">
+      {{ error }}
+    </p>
+
+  </div>
+
+</div>

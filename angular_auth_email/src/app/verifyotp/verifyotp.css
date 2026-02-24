@@ -1,0 +1,194 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+/* Main layout */
+.verify-container {
+  display: flex;
+  height: 100vh;
+}
+
+
+/* LEFT PANEL (same as login/register) */
+.verify-left {
+  flex: 1;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  padding: 50px;
+}
+
+.verify-left-content h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.verify-left-content p {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+
+/* RIGHT PANEL */
+.verify-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f6fb;
+}
+
+
+/* CARD (same as login/register) */
+.verify-card {
+  background: white;
+  padding: 40px;
+  width: 380px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  animation: slideUp 0.4s ease;
+}
+
+
+/* TITLE */
+.verify-card h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+
+/* INPUT GROUP */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+
+/* INPUT */
+.input-group input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+}
+
+
+/* LABEL */
+.input-group label {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  background: white;
+  padding: 0 5px;
+  color: #777;
+  transition: 0.3s;
+  pointer-events: none;
+}
+
+
+/* FLOATING EFFECT */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: -8px;
+  font-size: 12px;
+  color: #4f46e5;
+}
+
+
+/* BUTTON (same color) */
+.verify-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.verify-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.verify-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* SUCCESS */
+.success-msg {
+  text-align: center;
+  margin-bottom: 10px;
+  color: green;
+}
+
+
+/* ERROR */
+.error-msg {
+  text-align: center;
+  margin-bottom: 10px;
+  color: red;
+}
+
+
+/* BOTTOM LINK */
+.bottom-text {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.bottom-text a {
+  color: #4f46e5;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+
+/* ANIMATION */
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.error-msg {
+
+  color: #ff4d4f;
+  background: #fff2f0;
+  border: 1px solid #ffccc7;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+  text-align: center;
+
+}
+
+.success-msg {
+
+  color: #52c41a;
+  background: #f6ffed;
+  border: 1px solid #b7eb8f;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+  text-align: center;
+
+}

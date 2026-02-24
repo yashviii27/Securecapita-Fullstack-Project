@@ -1,0 +1,100 @@
+<!-- LOADING -->
+<div *ngIf="loading && !invoice" class="state-message">
+  <h3>Loading invoice...</h3>
+</div>
+
+<!-- ERROR -->
+<div *ngIf="error" class="state-message error">
+  <h3>Failed to load invoice.</h3>
+</div>
+
+<!-- MAIN -->
+<div *ngIf="!loading && invoice" class="page-wrapper">
+
+  <button class="export-btn" (click)="exportToPDF()">
+    Export as PDF
+  </button>
+
+  <div id="invoice" class="invoice-card">
+
+    <!-- ================= HEADER ================= -->
+    <div class="invoice-header">
+
+      <div class="company">
+        <h2>SecureCapita Inc.</h2>
+        <p>123 Main Street</p>
+        <p>Ahmedabad, India</p>
+      </div>
+
+      <div class="invoice-meta">
+        <h3>INVOICE</h3>
+        <p><strong>Invoice #:</strong> {{ invoice.invoiceNumber }}</p>
+        <p><strong>Date:</strong> {{ invoice.invoiceDate }}</p>
+       <p><strong>Due:</strong> {{ calculateDueDate(invoice.invoiceDate) }}</p>
+
+        <span 
+          class="status-badge"
+          [ngClass]="invoice.status?.toLowerCase()">
+          {{ invoice.status }}
+        </span>
+      </div>
+
+    </div>
+
+    <hr />
+
+    <!-- ================= BILL TO ================= -->
+    <div class="bill-section">
+      <h4>Bill To: </h4>
+      <p><strong>{{ invoice.customer?.name }}</strong></p>
+      <p>{{ invoice.customer?.email }}</p>
+      <p>{{ invoice.customer?.address }}</p>
+    </div>
+
+    <!-- ================= TABLE ================= -->
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Description</th>
+          <th>Rate</th>
+          <!-- <th>Qty</th> -->
+          <th>Total</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of invoice.items; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ item.description }}</td>
+          <td>₹ {{ item.rate }}</td>
+          <!-- <td>{{ item.quantity }}</td> -->
+          <td>₹ {{ item.rate * item.quantity }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ================= SUMMARY ================= -->
+    <div class="summary-section">
+
+      <div class="summary-left">
+        <p><strong>Subtotal:</strong> ₹ {{ invoice.subTotal }}</p>
+        <!-- <p><strong>Tax ({{ invoice.taxPercentage }}%):</strong> ₹ {{ invoice.taxAmount }}</p> -->
+      </div>
+
+      <div class="summary-right">
+        <div class="total-box">
+          <span>Total</span>
+          <h2>₹ {{ invoice.grandTotal }}</h2>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <div class="invoice-footer">
+      Thank you for your business
+    </div>
+
+  </div>
+</div>

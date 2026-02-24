@@ -1,0 +1,116 @@
+<div class="main-container">
+
+  <!-- Left panel -->
+  <div class="left-panel">
+    <div class="brand">
+      <h1>Welcome Back</h1>
+      <p>Login to access your dashboard and manage your account securely.</p>
+    </div>
+  </div>
+
+  <!-- Right panel -->
+  <div class="right-panel">
+
+    <div class="form-card">
+
+      <h2>Login</h2>
+
+      <form (ngSubmit)="login()">
+
+        <!-- EMAIL -->
+        <div class="input-group">
+
+          <input
+            type="email"
+            [(ngModel)]="user.email"
+            name="email"
+            (input)="validateEmail()"
+            [class.invalid]="emailError"
+            [class.valid]="!emailError && user.email"
+            placeholder=" "
+            required
+          >
+
+          <label>Email Address</label>
+
+        </div>
+
+        <!-- Email validation error -->
+        <div class="error-msg" *ngIf="emailError">
+          {{ emailError }}
+        </div>
+
+
+        <!-- PASSWORD -->
+        <div class="input-group">
+
+          <input
+            type="password"
+            [(ngModel)]="user.password"
+            name="password"
+            (input)="validatePassword()"
+            [class.invalid]="passwordError"
+            [class.valid]="!passwordError && user.password"
+            placeholder=" "
+            required
+          >
+
+          <label>Password</label>
+
+        </div>
+
+        <!-- Password validation error -->
+        <div class="error-msg" *ngIf="passwordError">
+          {{ passwordError }}
+        </div>
+
+
+        <!-- Forgot password -->
+        <div class="forgot-link">
+          <a routerLink="/forgot-password">
+            Forgot Password?
+          </a>
+        </div>
+
+
+        <!-- BUTTON -->
+        <button
+          class="login-btn"
+          type="submit"
+          [disabled]="loading">
+
+          {{ loading ? 'Logging in...' : 'Login' }}
+
+        </button>
+
+      </form>
+
+
+      <!-- SERVER ERROR MESSAGE (RED BOX) -->
+      <div class="error-msg" *ngIf="message">
+        {{ message }}
+      </div>
+
+
+      <!-- SERVER SUCCESS MESSAGE (GREEN BOX) -->
+      <div class="success-msg" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+
+      <!-- REGISTER -->
+      <div class="bottom-text">
+
+        Don’t have an account?
+
+        <a routerLink="/register">
+          Register
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

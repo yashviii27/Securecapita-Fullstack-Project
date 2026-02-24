@@ -1,0 +1,93 @@
+<div class="authentication-container">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a routerLink="/dashboard">Home</a>
+    <span>/</span>
+    <span class="active">Authentication</span>
+  </div>
+
+  <!-- SETTINGS CARD -->
+  <div class="settings-card">
+
+    <h2>Authentication Settings</h2>
+    <p class="sub-text">
+      These settings help keep your account more secure.
+    </p>
+
+    <!-- MFA -->
+    <div class="setting-row">
+      <div>
+        <h4>Multi-Factor Authentication</h4>
+        <p>Set up Multi-factor Authentication (MFA) help keep your account secure</p>
+      </div>
+
+      <div class="setting-action">
+        <span class="badge"
+              [ngClass]="settings.twoFactorEnabled ? 'enabled' : 'disabled'">
+          {{ settings.twoFactorEnabled ? 'Enabled' : 'Disabled' }}
+        </span>
+
+        <button class="btn-primary"
+                (click)="settings.twoFactorEnabled = !settings.twoFactorEnabled">
+          {{ settings.twoFactorEnabled ? 'Disable' : 'Enable' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Activity Logs -->
+    <div class="setting-row">
+      <div>
+        <h4>Activity Logs</h4>
+        <p>Show the latest activities on your account</p>
+      </div>
+
+      <div>
+        <input type="checkbox"
+               [(ngModel)]="settings.showActivityLogs">
+      </div>
+    </div>
+
+    <button class="save-btn"
+            (click)="update()"
+            [disabled]="loading">
+      {{ loading ? 'Updating...' : 'Save Changes' }}
+    </button>
+
+  </div>
+
+  <!-- ACTIVITY TABLE -->
+  <div class="activity-card"
+       *ngIf="settings.showActivityLogs">
+
+    <h3>Account Activities</h3>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Device</th>
+            <th>IP Address</th>
+            <th>Date</th>
+            <th>Type</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let activity of activities">
+            <td>{{ activity.device }}</td>
+            <td>{{ activity.ip }}</td>
+            <td>{{ activity.timestamp | date:'medium' }}</td>
+            <td>
+              <span class="type-badge">
+                {{ activity.type }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>

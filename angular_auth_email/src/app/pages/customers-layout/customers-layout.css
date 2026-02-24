@@ -1,0 +1,21 @@
+.customers-container {
+  padding: 20px;
+}
+
+.tabs {
+  margin-bottom: 20px;
+}
+
+.tabs a {
+  margin-right: 15px;
+  padding: 8px 14px;
+  text-decoration: none;
+  background: #eee;
+  border-radius: 6px;
+  color: #333;
+}
+
+.tabs a.active {
+  background: #007bff;
+  color: white;
+}

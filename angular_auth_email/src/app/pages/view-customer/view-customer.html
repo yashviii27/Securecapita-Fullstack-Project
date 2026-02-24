@@ -1,0 +1,170 @@
+<div *ngIf="!loading && customer as c" class="dashboard-wrapper">
+
+  <!-- BREADCRUMB -->
+ <div class="breadcrumb">
+  <a routerLink="/dashboard">Home</a>
+  <span> / </span>
+
+  <a routerLink="/customers">Customers</a>
+  <span> / </span>
+
+  <span class="active">{{ c.name }}</span>
+</div>
+
+  <!-- TOP SECTION -->
+  <div class="top-grid">
+
+    <!-- LEFT PROFILE CARD -->
+    <div class="profile-card">
+
+      <div class="profile-header">
+        <img
+          [src]="c.imageUrl && c.imageUrl !== '' ? c.imageUrl : 'https://i.pravatar.cc/100'"
+          class="avatar"
+        />
+
+        <div>
+          <h2>{{ c.name }}</h2>
+          <p>{{ c.email }}</p>
+          <span class="status" [ngClass]="c.status?.toLowerCase()">
+            {{ c.status }}
+          </span>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <h4>Total Invoices</h4>
+       <div class="stat-number">{{ totalInvoices }}</div>
+      </div>
+
+      <div class="stat-box">
+        <h4>Total Billed</h4>
+   <div class="stat-money">₹ {{ totalBilled }}</div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT DETAILS CARD -->
+    <div class="details-card">
+
+      <h3>Profile Details</h3>
+
+      <div class="form-grid">
+
+  <div>
+    <label>Name</label>
+    <input [(ngModel)]="customer.name" [disabled]="!isEditMode" />
+  </div>
+
+  <div>
+    <label>Email</label>
+    <input [(ngModel)]="customer.email" [disabled]="!isEditMode" />
+  </div>
+
+  <div>
+    <label>Type</label>
+    <input [(ngModel)]="customer.type" [disabled]="!isEditMode" />
+  </div>
+
+  <div>
+    <label>Status</label>
+    <input [(ngModel)]="customer.status" [disabled]="!isEditMode" />
+  </div>
+
+  <div class="full">
+    <label>Address</label>
+    <input [(ngModel)]="customer.address" [disabled]="!isEditMode" />
+  </div>
+
+  <div>
+    <label>Phone</label>
+    <input [(ngModel)]="customer.phone" [disabled]="!isEditMode" />
+  </div>
+
+</div>
+
+      <div class="button-group">
+
+  <!-- Show Edit Button -->
+  <button
+    *ngIf="!isEditMode"
+    class="update-btn"
+    (click)="enableEdit()">
+    Edit
+  </button>
+
+  <!-- Show Save & Cancel -->
+  <div *ngIf="isEditMode">
+
+    <button
+      class="update-btn"
+      (click)="updateCustomer()">
+      Save
+    </button>
+
+    <button
+      class="cancel-btn"
+      (click)="cancelEdit()">
+      Cancel
+    </button>
+
+  </div>
+
+</div>
+    </div>
+
+  </div>
+
+  <!-- INVOICE SECTION -->
+  <div class="invoice-card">
+    <h3>Invoices</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Invoice #</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+  <tr *ngIf="invoices.length === 0">
+    <td colspan="5" class="empty">
+      No invoices found
+    </td>
+  </tr>
+
+  <tr *ngFor="let invoice of invoices">
+
+    <td>{{ invoice.invoiceNumber }}</td>
+
+    <td>
+      <span class="status"
+        [ngClass]="invoice.status?.toLowerCase()">
+        {{ invoice.status }}
+      </span>
+    </td>
+
+    <td>{{ invoice.invoiceDate }}</td>
+
+    <td>₹ {{ invoice.grandTotal }}</td>
+
+    <td>
+      <button
+        class="view-btn"
+        [routerLink]="['/invoices/view', invoice.id]">
+        View
+      </button>
+    </td>
+
+  </tr>
+
+</tbody>
+    </table>
+  </div>
+
+</div>

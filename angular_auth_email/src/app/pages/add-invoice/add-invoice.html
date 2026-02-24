@@ -1,0 +1,104 @@
+<div class="invoice-wrapper">
+
+  <!-- 🔥 BREADCRUMB -->
+  <div class="breadcrumb">
+    <a routerLink="/dashboard">Home</a>
+    <span class="divider">/</span>
+    <a routerLink="/invoices">Invoices</a>
+    <span class="divider">/</span>
+    <span class="active">New</span>
+  </div>
+
+  <div class="invoice-card">
+
+    <h2>New Invoice</h2>
+
+    <div class="form-group">
+      <label>Invoice Number</label>
+      <input type="text" [(ngModel)]="invoiceNumber">
+    </div>
+
+    <!-- 🔥 SERVICES SECTION -->
+    <h3>Services</h3>
+
+    <div *ngFor="let item of items; let i = index" class="service-row">
+
+      <div class="form-group">
+        <label>Description</label>
+        <input type="text" [(ngModel)]="item.description">
+      </div>
+
+      <div class="form-group">
+        <label>Rate</label>
+        <input type="number" [(ngModel)]="item.rate">
+      </div>
+
+      <!-- <div class="form-group">
+        <label>Qty</label>
+        <input type="number" [(ngModel)]="item.quantity">
+      </div> -->
+
+      <button 
+        type="button"
+        class="remove-btn"
+        (click)="removeService(i)"
+        *ngIf="items.length > 1">
+        Remove
+      </button>
+
+    </div>
+
+    <button 
+      type="button"
+      class="add-btn"
+      (click)="addService()">
+      + Add Another Service
+    </button>
+
+    <!-- CUSTOMER & TOTAL -->
+    <div class="form-row">
+
+      <div class="form-group">
+        <label>Customer</label>
+        <select [(ngModel)]="selectedCustomerId">
+          <option [ngValue]="null">Select Customer</option>
+          <option *ngFor="let c of customers" [ngValue]="c.id">
+            {{ c.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Total</label>
+        <input type="text" [value]="total" disabled>
+      </div>
+
+    </div>
+
+    <!-- DATE & STATUS -->
+    <div class="form-row">
+
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" [(ngModel)]="invoiceDate">
+      </div>
+
+      <div class="form-group">
+        <label>Status</label>
+        <select [(ngModel)]="status">
+          <option value="PENDING">PENDING</option>
+          <option value="PAID">PAID</option>
+          <option value="CANCELED">CANCELED</option>
+          <option value="OVERDUE">OVERDUE</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button class="save-btn" (click)="saveInvoice()">
+      Save Invoice
+    </button>
+
+  </div>
+
+</div>

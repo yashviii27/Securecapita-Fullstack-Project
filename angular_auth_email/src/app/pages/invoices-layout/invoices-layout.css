@@ -1,0 +1,12 @@
+.invoice-wrapper {
+  min-height: 100vh;
+  background: #f5f7fb;
+  padding: 40px;
+}
+
+.invoice-container {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}

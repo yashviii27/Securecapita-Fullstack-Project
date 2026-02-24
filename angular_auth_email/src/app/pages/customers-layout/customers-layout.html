@@ -1,0 +1,22 @@
+<div class="customers-container">
+
+  <h2>Customers</h2>
+
+  <div class="tabs">
+    <a routerLink="/customers"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+      All Customers
+    </a>
+
+    <a routerLink="/customers/new"
+       routerLinkActive="active">
+      Add Customer
+    </a>
+  </div>
+
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

@@ -1,0 +1,98 @@
+
+
+  <div class="invoice-wrapper">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+      <a routerLink="/dashboard">Home</a>
+      <span class="separator"> / </span>
+      <span class="breadcrumb-active">Invoices</span>
+    </div>
+
+    <!-- HEADER -->
+    <div class="invoice-header">
+      <h2>Invoices</h2>
+    </div>
+
+    <!-- TABLE CARD -->
+    <div class="table-card">
+
+      <table *ngIf="invoices.length > 0; else noInvoices">
+
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Invoice No</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Customer</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let invoice of invoices; let i = index">
+
+            <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+
+            <td>{{ invoice.invoiceNumber }}</td>
+
+            <td>
+              <span class="status-badge"
+                    [ngClass]="invoice.status.toLowerCase()">
+                {{ invoice.status }}
+              </span>
+            </td>
+
+            <td>{{ invoice.invoiceDate }}</td>
+
+            <td>{{ invoice.customer?.name }}</td>
+
+            <td class="total">
+              {{ invoice.grandTotal | currency:'INR' }}
+            </td>
+
+            <td>
+              <button class="btn-view"
+                      (click)="viewInvoice(invoice.id!)">
+                View
+              </button>
+            </td>
+
+          </tr>
+
+        </tbody>
+      </table>
+
+      <ng-template #noInvoices>
+        <div class="empty-state">
+          No invoices found.
+        </div>
+      </ng-template>
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination" *ngIf="!loading && totalPages > 1">
+
+      <button (click)="prevPage()" [disabled]="currentPage === 1">
+        « Prev
+      </button>
+
+      <button
+        *ngFor="let page of pages"
+        (click)="goToPage(page)"
+        [class.active-page]="currentPage === page">
+        {{ page }}
+      </button>
+
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages">
+        Next »
+      </button>
+
+    </div>
+
+  </div>
+

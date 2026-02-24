@@ -1,0 +1,115 @@
+<div class="customers-container">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a routerLink="/dashboard">Home</a>
+    <span class="separator"> / </span>
+    <span class="breadcrumb-active">Customers</span>
+  </div>
+
+  <div class="customers-header">
+    <h2>Customers</h2>
+
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search customer by name..."
+        [(ngModel)]="searchText"
+      />
+      <button (click)="searchCustomers()">Search</button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-wrapper">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-card" *ngIf="!loading">
+
+    <table *ngIf="customers.length > 0; else noCustomers">
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Photo</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Status</th>
+          <th>Type</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let c of customers">
+          <td>{{ c.id }}</td>
+
+          <td>
+            <img
+              [src]="c.imageUrl || 'https://i.pravatar.cc/40'"
+              class="avatar"
+            />
+          </td>
+
+          <td>{{ c.name }}</td>
+          <td>{{ c.email }}</td>
+          <td>{{ c.phone }}</td>
+
+          <td>
+            <span class="badge"
+              [ngClass]="{
+                'status-active': c.status === 'ACTIVE',
+                'status-pending': c.status === 'PENDING',
+                'status-inactive': c.status === 'INACTIVE',
+                'status-banned': c.status === 'BANNED'
+              }">
+              {{ c.status }}
+            </span>
+          </td>
+
+          <td>{{ c.type }}</td>
+
+          <td>
+            <button 
+              class="btn btn-primary"
+              [routerLink]="['/customers/view', c.id]">
+              View
+            </button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <ng-template #noCustomers>
+      <div class="empty-state">
+        No customers found.
+      </div>
+    </ng-template>
+
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination" *ngIf="!loading && totalPages > 1">
+
+    <button (click)="prevPage()" [disabled]="currentPage === 1">
+      « Prev
+    </button>
+
+    <button
+      *ngFor="let page of pages"
+      (click)="goToPage(page)"
+      [class.active-page]="currentPage === page">
+      {{ page }}
+    </button>
+
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages">
+      Next »
+    </button>
+
+  </div>
+
+</div>
