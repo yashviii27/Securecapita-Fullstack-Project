@@ -1,59 +1,136 @@
-# AngularAuthEmailFrontend
+🔐 SecureCapita – Full Stack Authentication & Invoice Management System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+SecureCapita is a full-stack web application built using Angular (Frontend) and Spring Boot (Backend) that provides secure authentication, role-based authorization, and invoice/customer management functionality.
 
-## Development server
+This project demonstrates modern full-stack development practices including JWT security, REST APIs, responsive UI design, and database integration.
 
-To start a local development server, run:
+🚀 Tech Stack
+🖥 Frontend
 
-```bash
-ng serve
-```
+Angular (Standalone Components)
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+TypeScript
 
-## Code scaffolding
+HTML5 / CSS3
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Responsive UI Design
 
-```bash
-ng generate component component-name
-```
+REST API Integration
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+⚙ Backend
 
-```bash
-ng generate --help
-```
+Spring Boot
 
-## Building
+Spring Security
 
-To build the project run:
+JWT Authentication
 
-```bash
-ng build
-```
+JPA / Hibernate
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+MySQL Database
 
-## Running unit tests
+🔑 Key Features
+🔐 Authentication & Security
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+User Registration & Login
 
-```bash
-ng test
-```
+JWT-based authentication
 
-## Running end-to-end tests
+Role-Based Authorization (Admin / User)
 
-For end-to-end (e2e) testing, run:
+Secure API endpoints with Spring Security
 
-```bash
-ng e2e
-```
+👤 User Features
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+View and manage profile
 
-## Additional Resources
+Upload profile photo
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Access invoices based on role
+
+Protected dashboard routes
+
+🧾 Invoice Management
+
+Create, update, delete invoices
+
+Add multiple invoice items
+
+Automatic tax and total calculation
+
+Customer details management
+
+Invoice status handling
+
+📊 Dashboard
+
+Role-based dashboard view
+
+Clean and responsive UI
+
+Dynamic data binding with Angular
+
+🧠 Architecture Overview
+
+Frontend (Angular)
+⬇ REST API
+Backend (Spring Boot)
+⬇
+MySQL Database
+
+Angular handles UI, routing, and API communication.
+
+Spring Boot manages business logic and security.
+
+JWT is used for secure authentication.
+
+MySQL stores users, invoices, and related data.
+
+📂 Project Structure
+Backend
+
+Controller Layer
+
+Service Layer
+
+Repository Layer
+
+Entity Models
+
+Security Configuration
+
+Frontend
+
+Components (Login, Register, Dashboard, Invoices, Customers)
+
+Services for API communication
+
+Route Guards
+
+Standalone Angular Architecture
+
+🎯 Purpose of This Project
+
+This project was built to:
+
+Practice full-stack development
+
+Implement real-world authentication using JWT
+
+Understand role-based access control
+
+Build a structured and scalable Angular + Spring Boot application
+
+Prepare for full-stack developer interviews
+
+🛡 Security Highlights
+
+Password encryption using BCrypt
+
+JWT token validation
+
+Role-based endpoint protection
+
+CORS configuration
+
+Secure API communication
